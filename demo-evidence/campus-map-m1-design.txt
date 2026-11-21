@@ -1,0 +1,3 @@
+Campus map v0.1 design document
+- 48 buildings surveyed
+- Step-free routes mapped for blocks A-F

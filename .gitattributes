@@ -1,0 +1,2 @@
+# Evidence files must keep their exact bytes, or their SHA-256 no longer matches the hash on chain.
+demo-evidence/** -text

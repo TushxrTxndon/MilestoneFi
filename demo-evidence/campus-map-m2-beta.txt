@@ -1,0 +1,3 @@
+Campus map beta release notes
+Android APK build 0.4.2
+Offline tiles: 18 MB

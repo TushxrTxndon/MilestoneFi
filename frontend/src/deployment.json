@@ -1,7 +1,5 @@
 {
-  "chainId": 31337,
   "factory": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
-  "deployBlock": 1,
   "abi": {
     "CampaignFactory": [
       {
@@ -18,43 +16,25 @@
             "internalType": "address",
             "name": "creator",
             "type": "address"
-          },
-          {
-            "indexed": false,
-            "internalType": "string",
-            "name": "title",
-            "type": "string"
-          },
-          {
-            "indexed": false,
-            "internalType": "uint256",
-            "name": "target",
-            "type": "uint256"
-          },
-          {
-            "indexed": false,
-            "internalType": "uint64",
-            "name": "deadline",
-            "type": "uint64"
-          },
-          {
-            "indexed": false,
-            "internalType": "uint256",
-            "name": "milestoneCount",
-            "type": "uint256"
           }
         ],
         "name": "CampaignCreated",
         "type": "event"
       },
       {
-        "inputs": [],
-        "name": "campaignCount",
-        "outputs": [
+        "inputs": [
           {
             "internalType": "uint256",
             "name": "",
             "type": "uint256"
+          }
+        ],
+        "name": "campaigns",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
           }
         ],
         "stateMutability": "view",
@@ -74,45 +54,33 @@
           },
           {
             "internalType": "uint256",
-            "name": "target",
+            "name": "goal",
             "type": "uint256"
           },
           {
-            "internalType": "uint64",
+            "internalType": "uint256",
             "name": "duration",
-            "type": "uint64"
+            "type": "uint256"
           },
           {
-            "components": [
-              {
-                "internalType": "string",
-                "name": "title",
-                "type": "string"
-              },
-              {
-                "internalType": "uint16",
-                "name": "bps",
-                "type": "uint16"
-              },
-              {
-                "internalType": "uint64",
-                "name": "dueAfter",
-                "type": "uint64"
-              }
-            ],
-            "internalType": "struct MilestoneCampaign.MilestoneInput[]",
-            "name": "milestones",
-            "type": "tuple[]"
+            "internalType": "string[]",
+            "name": "milestoneTitles",
+            "type": "string[]"
           },
           {
-            "internalType": "uint64",
+            "internalType": "uint8[]",
+            "name": "milestonePercents",
+            "type": "uint8[]"
+          },
+          {
+            "internalType": "uint256",
             "name": "votingPeriod",
-            "type": "uint64"
+            "type": "uint256"
           },
           {
-            "internalType": "uint16",
-            "name": "quorumBps",
-            "type": "uint16"
+            "internalType": "uint256",
+            "name": "quorumPercent",
+            "type": "uint256"
           }
         ],
         "name": "createCampaign",
@@ -138,25 +106,6 @@
         ],
         "stateMutability": "view",
         "type": "function"
-      },
-      {
-        "inputs": [
-          {
-            "internalType": "address",
-            "name": "creator",
-            "type": "address"
-          }
-        ],
-        "name": "getCampaignsByCreator",
-        "outputs": [
-          {
-            "internalType": "address[]",
-            "name": "",
-            "type": "address[]"
-          }
-        ],
-        "stateMutability": "view",
-        "type": "function"
       }
     ],
     "MilestoneCampaign": [
@@ -164,60 +113,48 @@
         "inputs": [
           {
             "internalType": "address",
-            "name": "creator_",
+            "name": "_creator",
             "type": "address"
           },
           {
             "internalType": "string",
-            "name": "title_",
+            "name": "_title",
             "type": "string"
           },
           {
             "internalType": "string",
-            "name": "description_",
+            "name": "_description",
             "type": "string"
           },
           {
             "internalType": "uint256",
-            "name": "target_",
+            "name": "_goal",
             "type": "uint256"
           },
           {
-            "internalType": "uint64",
-            "name": "deadline_",
-            "type": "uint64"
+            "internalType": "uint256",
+            "name": "_duration",
+            "type": "uint256"
           },
           {
-            "components": [
-              {
-                "internalType": "string",
-                "name": "title",
-                "type": "string"
-              },
-              {
-                "internalType": "uint16",
-                "name": "bps",
-                "type": "uint16"
-              },
-              {
-                "internalType": "uint64",
-                "name": "dueAfter",
-                "type": "uint64"
-              }
-            ],
-            "internalType": "struct MilestoneCampaign.MilestoneInput[]",
-            "name": "milestones_",
-            "type": "tuple[]"
+            "internalType": "string[]",
+            "name": "_milestoneTitles",
+            "type": "string[]"
           },
           {
-            "internalType": "uint64",
-            "name": "votingPeriod_",
-            "type": "uint64"
+            "internalType": "uint8[]",
+            "name": "_milestonePercents",
+            "type": "uint8[]"
           },
           {
-            "internalType": "uint16",
-            "name": "quorumBps_",
-            "type": "uint16"
+            "internalType": "uint256",
+            "name": "_votingPeriod",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "_quorumPercent",
+            "type": "uint256"
           }
         ],
         "stateMutability": "nonpayable",
@@ -234,48 +171,17 @@
           {
             "indexed": true,
             "internalType": "address",
-            "name": "contributor",
+            "name": "backer",
             "type": "address"
           },
           {
             "indexed": false,
             "internalType": "uint256",
             "name": "amount",
-            "type": "uint256"
-          },
-          {
-            "indexed": false,
-            "internalType": "uint256",
-            "name": "totalRaised",
             "type": "uint256"
           }
         ],
         "name": "Contributed",
-        "type": "event"
-      },
-      {
-        "anonymous": false,
-        "inputs": [
-          {
-            "indexed": true,
-            "internalType": "address",
-            "name": "contributor",
-            "type": "address"
-          },
-          {
-            "indexed": false,
-            "internalType": "uint256",
-            "name": "amount",
-            "type": "uint256"
-          },
-          {
-            "indexed": false,
-            "internalType": "uint256",
-            "name": "totalRaised",
-            "type": "uint256"
-          }
-        ],
-        "name": "ContributionWithdrawn",
         "type": "event"
       },
       {
@@ -292,34 +198,9 @@
             "internalType": "bytes32",
             "name": "evidenceHash",
             "type": "bytes32"
-          },
-          {
-            "indexed": false,
-            "internalType": "string",
-            "name": "note",
-            "type": "string"
-          },
-          {
-            "indexed": false,
-            "internalType": "uint64",
-            "name": "votingEnds",
-            "type": "uint64"
           }
         ],
         "name": "EvidenceSubmitted",
-        "type": "event"
-      },
-      {
-        "anonymous": false,
-        "inputs": [
-          {
-            "indexed": false,
-            "internalType": "uint256",
-            "name": "totalRaised",
-            "type": "uint256"
-          }
-        ],
-        "name": "FundingFailed",
         "type": "event"
       },
       {
@@ -352,20 +233,8 @@
           },
           {
             "indexed": false,
-            "internalType": "bool",
-            "name": "quorumMet",
-            "type": "bool"
-          },
-          {
-            "indexed": false,
             "internalType": "uint256",
-            "name": "yesWeight",
-            "type": "uint256"
-          },
-          {
-            "indexed": false,
-            "internalType": "uint256",
-            "name": "noWeight",
+            "name": "payout",
             "type": "uint256"
           }
         ],
@@ -377,64 +246,8 @@
         "inputs": [
           {
             "indexed": true,
-            "internalType": "uint256",
-            "name": "milestone",
-            "type": "uint256"
-          },
-          {
-            "indexed": true,
             "internalType": "address",
-            "name": "creator",
-            "type": "address"
-          },
-          {
-            "indexed": false,
-            "internalType": "uint256",
-            "name": "amount",
-            "type": "uint256"
-          }
-        ],
-        "name": "PayoutReleased",
-        "type": "event"
-      },
-      {
-        "anonymous": false,
-        "inputs": [
-          {
-            "indexed": true,
-            "internalType": "address",
-            "name": "author",
-            "type": "address"
-          },
-          {
-            "indexed": true,
-            "internalType": "uint256",
-            "name": "milestone",
-            "type": "uint256"
-          },
-          {
-            "indexed": false,
-            "internalType": "bool",
-            "name": "fromCreator",
-            "type": "bool"
-          },
-          {
-            "indexed": false,
-            "internalType": "string",
-            "name": "text",
-            "type": "string"
-          }
-        ],
-        "name": "Posted",
-        "type": "event"
-      },
-      {
-        "anonymous": false,
-        "inputs": [
-          {
-            "indexed": true,
-            "internalType": "address",
-            "name": "contributor",
+            "name": "backer",
             "type": "address"
           },
           {
@@ -472,7 +285,7 @@
           {
             "indexed": true,
             "internalType": "address",
-            "name": "voter",
+            "name": "backer",
             "type": "address"
           },
           {
@@ -490,45 +303,6 @@
         ],
         "name": "Voted",
         "type": "event"
-      },
-      {
-        "inputs": [],
-        "name": "BPS",
-        "outputs": [
-          {
-            "internalType": "uint16",
-            "name": "",
-            "type": "uint16"
-          }
-        ],
-        "stateMutability": "view",
-        "type": "function"
-      },
-      {
-        "inputs": [],
-        "name": "MAX_POST_LENGTH",
-        "outputs": [
-          {
-            "internalType": "uint16",
-            "name": "",
-            "type": "uint16"
-          }
-        ],
-        "stateMutability": "view",
-        "type": "function"
-      },
-      {
-        "inputs": [],
-        "name": "backerCount",
-        "outputs": [
-          {
-            "internalType": "uint256",
-            "name": "",
-            "type": "uint256"
-          }
-        ],
-        "stateMutability": "view",
-        "type": "function"
       },
       {
         "inputs": [],
@@ -594,9 +368,9 @@
         "name": "deadline",
         "outputs": [
           {
-            "internalType": "uint64",
+            "internalType": "uint256",
             "name": "",
-            "type": "uint64"
+            "type": "uint256"
           }
         ],
         "stateMutability": "view",
@@ -631,30 +405,22 @@
       },
       {
         "inputs": [],
-        "name": "getContributors",
-        "outputs": [
-          {
-            "internalType": "address[]",
-            "name": "",
-            "type": "address[]"
-          }
-        ],
-        "stateMutability": "view",
-        "type": "function"
-      },
-      {
-        "inputs": [],
         "name": "getMilestones",
         "outputs": [
           {
             "components": [
               {
-                "internalType": "uint16",
-                "name": "bps",
-                "type": "uint16"
+                "internalType": "string",
+                "name": "title",
+                "type": "string"
               },
               {
-                "internalType": "enum MilestoneCampaign.MilestoneStatus",
+                "internalType": "uint8",
+                "name": "percent",
+                "type": "uint8"
+              },
+              {
+                "internalType": "enum MilestoneCampaign.Status",
                 "name": "status",
                 "type": "uint8"
               },
@@ -664,34 +430,19 @@
                 "type": "bytes32"
               },
               {
-                "internalType": "uint64",
+                "internalType": "uint256",
                 "name": "votingEnds",
-                "type": "uint64"
-              },
-              {
-                "internalType": "uint256",
-                "name": "yesWeight",
                 "type": "uint256"
               },
               {
                 "internalType": "uint256",
-                "name": "noWeight",
+                "name": "yesVotes",
                 "type": "uint256"
               },
               {
                 "internalType": "uint256",
-                "name": "payout",
+                "name": "noVotes",
                 "type": "uint256"
-              },
-              {
-                "internalType": "string",
-                "name": "title",
-                "type": "string"
-              },
-              {
-                "internalType": "uint64",
-                "name": "dueDate",
-                "type": "uint64"
               }
             ],
             "internalType": "struct MilestoneCampaign.Milestone[]",
@@ -704,81 +455,11 @@
       },
       {
         "inputs": [],
-        "name": "getSummary",
+        "name": "goal",
         "outputs": [
           {
-            "internalType": "address",
-            "name": "creator_",
-            "type": "address"
-          },
-          {
-            "internalType": "string",
-            "name": "title_",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "description_",
-            "type": "string"
-          },
-          {
             "internalType": "uint256",
-            "name": "target_",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint64",
-            "name": "deadline_",
-            "type": "uint64"
-          },
-          {
-            "internalType": "uint64",
-            "name": "votingPeriod_",
-            "type": "uint64"
-          },
-          {
-            "internalType": "uint16",
-            "name": "quorumBps_",
-            "type": "uint16"
-          },
-          {
-            "internalType": "enum MilestoneCampaign.State",
-            "name": "state_",
-            "type": "uint8"
-          },
-          {
-            "internalType": "uint256",
-            "name": "totalRaised_",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "totalReleased_",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "currentMilestone_",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "refundPool_",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "totalRefunded_",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "balance_",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "contributorCount_",
+            "name": "",
             "type": "uint256"
           }
         ],
@@ -810,70 +491,48 @@
         "type": "function"
       },
       {
-        "inputs": [],
-        "name": "milestoneCount",
-        "outputs": [
+        "inputs": [
           {
             "internalType": "uint256",
             "name": "",
             "type": "uint256"
           }
         ],
-        "stateMutability": "view",
-        "type": "function"
-      },
-      {
-        "inputs": [
+        "name": "milestones",
+        "outputs": [
           {
             "internalType": "string",
-            "name": "text",
+            "name": "title",
             "type": "string"
-          }
-        ],
-        "name": "post",
-        "outputs": [],
-        "stateMutability": "nonpayable",
-        "type": "function"
-      },
-      {
-        "inputs": [],
-        "name": "quorumBps",
-        "outputs": [
+          },
           {
-            "internalType": "uint16",
-            "name": "",
-            "type": "uint16"
-          }
-        ],
-        "stateMutability": "view",
-        "type": "function"
-      },
-      {
-        "inputs": [
+            "internalType": "uint8",
+            "name": "percent",
+            "type": "uint8"
+          },
           {
-            "internalType": "address",
-            "name": "",
-            "type": "address"
-          }
-        ],
-        "name": "refundClaimed",
-        "outputs": [
+            "internalType": "enum MilestoneCampaign.Status",
+            "name": "status",
+            "type": "uint8"
+          },
           {
-            "internalType": "bool",
-            "name": "",
-            "type": "bool"
-          }
-        ],
-        "stateMutability": "view",
-        "type": "function"
-      },
-      {
-        "inputs": [],
-        "name": "refundDust",
-        "outputs": [
+            "internalType": "bytes32",
+            "name": "evidenceHash",
+            "type": "bytes32"
+          },
           {
             "internalType": "uint256",
-            "name": "",
+            "name": "votingEnds",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "yesVotes",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "noVotes",
             "type": "uint256"
           }
         ],
@@ -881,14 +540,8 @@
         "type": "function"
       },
       {
-        "inputs": [
-          {
-            "internalType": "address",
-            "name": "who",
-            "type": "address"
-          }
-        ],
-        "name": "refundOf",
+        "inputs": [],
+        "name": "quorumPercent",
         "outputs": [
           {
             "internalType": "uint256",
@@ -931,29 +584,11 @@
             "internalType": "bytes32",
             "name": "evidenceHash",
             "type": "bytes32"
-          },
-          {
-            "internalType": "string",
-            "name": "note",
-            "type": "string"
           }
         ],
         "name": "submitEvidence",
         "outputs": [],
         "stateMutability": "nonpayable",
-        "type": "function"
-      },
-      {
-        "inputs": [],
-        "name": "target",
-        "outputs": [
-          {
-            "internalType": "uint256",
-            "name": "",
-            "type": "uint256"
-          }
-        ],
-        "stateMutability": "view",
         "type": "function"
       },
       {
@@ -972,19 +607,6 @@
       {
         "inputs": [],
         "name": "totalRaised",
-        "outputs": [
-          {
-            "internalType": "uint256",
-            "name": "",
-            "type": "uint256"
-          }
-        ],
-        "stateMutability": "view",
-        "type": "function"
-      },
-      {
-        "inputs": [],
-        "name": "totalRefunded",
         "outputs": [
           {
             "internalType": "uint256",
@@ -1026,23 +648,14 @@
         "name": "votingPeriod",
         "outputs": [
           {
-            "internalType": "uint64",
+            "internalType": "uint256",
             "name": "",
-            "type": "uint64"
+            "type": "uint256"
           }
         ],
         "stateMutability": "view",
         "type": "function"
-      },
-      {
-        "inputs": [],
-        "name": "withdrawContribution",
-        "outputs": [],
-        "stateMutability": "nonpayable",
-        "type": "function"
       }
     ]
-  },
-  "seedSnapshot": "0x35",
-  "seededAt": 1795277172555
+  }
 }
